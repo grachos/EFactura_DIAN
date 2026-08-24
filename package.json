@@ -1,0 +1,23 @@
+{
+  "name": "factelec-col",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Software Propio de Facturación Electrónica DIAN (Colombia) — API + panel web",
+  "workspaces": ["apps/api", "apps/web"],
+  "engines": { "node": ">=20.11" },
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev -w @factelec/api",
+    "dev:web": "npm run dev -w @factelec/web",
+    "build": "npm run build -w @factelec/api && npm run build -w @factelec/web",
+    "start": "npm run start -w @factelec/api",
+    "test": "npm run test -w @factelec/api",
+    "typecheck": "npm run typecheck -w @factelec/api && npm run typecheck -w @factelec/web",
+    "db:setup": "npm run db:setup -w @factelec/api",
+    "esquemas:sync": "npm run esquemas:sync -w @factelec/api",
+    "politica:verificar": "npm run politica:verificar -w @factelec/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

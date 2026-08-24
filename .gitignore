@@ -1,0 +1,27 @@
+node_modules/
+dist/
+*.log
+*.tsbuildinfo
+
+# Variables de entorno con secretos reales
+.env
+apps/api/.env
+
+# Certificados digitales — nunca al repositorio
+apps/api/certs/*.p12
+apps/api/certs/*.pfx
+apps/api/certs/*.pem
+
+# Artefactos generados (XML firmados, PDF, ZIP)
+apps/api/storage/
+
+# Documentación DIAN descargada (regenerable con los scripts)
+docs-dian/*.pdf
+docs-dian/*.txt
+docs-dian/*.json
+
+# Editor / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
